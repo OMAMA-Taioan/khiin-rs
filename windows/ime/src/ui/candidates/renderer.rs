@@ -89,7 +89,9 @@ impl<'a> CandidateRenderer<'a> {
     pub unsafe fn draw(&self) {
         self.target.Clear(Some(&self.colors.background));
         let grid = &self.cand_layout.grid;
-        let mut qs_label = 0;
+        // The label is the key that picks the candidate: the engine takes 1
+        // as the first candidate on the page.
+        let mut qs_label = 1;
         for (col_idx, col) in self.cand_layout.items.iter().enumerate() {
             for (row_idx, row) in col.iter().enumerate() {
                 let cand = row.0.clone();
@@ -115,7 +117,7 @@ impl<'a> CandidateRenderer<'a> {
                     } else {
                         &self.colors.text_disabled
                     });
-                    if focused_id != -1 && qs_label > 0 {
+                    if focused_id != -1 {
                         self.draw_quick_select(qs_label.to_string(), &rect.origin);
                     }
                 }

@@ -54,8 +54,10 @@ struct CandidateItem: View {
                 )
                 .frame(width: metrics.markerWidth, height: metrics.markerHeight)
 
-                if index > 0 && focus != -1 {
-                    Text("\(index).")
+                // The number is the key that picks the row: the engine takes 1
+                // as the first candidate on the page.
+                if focus != -1 {
+                    Text("\(index + 1).")
                         .font(.system(size: metrics.indexFontSize))
                         .frame(minWidth: metrics.indexWidth)
                 }

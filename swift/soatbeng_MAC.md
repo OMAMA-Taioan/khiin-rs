@@ -190,7 +190,7 @@ Khí-ín 自動形態 kap 信望愛相 siâng: **Nā 輸入孤 1 chat, 咱 tio̍
 | <kbd>Shift</kbd> + <kbd>Space</kbd> | 反順序廵 chit ia̍h me-niú,<br>換 kí 頂 1 項 |
 | <kbd>Tab</kbd> | Hian 下 1 ia̍h me-niú |
 | <kbd>Shift</kbd> + <kbd>Tab</kbd> | Hian 頂 1 ia̍h me-niú |
-| <kbd>1</kbd> 至 <kbd>8</kbd> | 將 hit 條選項輸出 |
+| <kbd>1</kbd> 至 <kbd>9</kbd> | 將 hit 條選項輸出 |
 
 ### 連續選字詞
 
