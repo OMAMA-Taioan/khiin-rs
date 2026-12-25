@@ -21,7 +21,7 @@ else
 fi
 
 app_name=KhiinPJH
-version=0.3.4
+version=0.3.5
 build_dir=.build/artifacts/$BUILD_DIR
 universal_dir=.build/universal-macosx/$BUILD_DIR
 assets_dir=assets
@@ -52,9 +52,12 @@ cp                $icon_src       $iconset_dir/icon_512x512.png
 iconutil -c icns $iconset_dir
 icns_file=$icon_dir/AppIcon.icns
 
-# Build the application
-swift build --configuration $BUILD_FLAG --triple x86_64-apple-macosx
-swift build --configuration $BUILD_FLAG --triple arm64-apple-macosx
+# Build the application. The build system Xcode 27 defaults to writes both
+# architectures to the same path, so the second build replaces the first, and
+# records the minimum macOS as the SDK version. The native one does neither.
+# It is deprecated: once Xcode drops it, both of those need handling here.
+swift build --build-system native --configuration $BUILD_FLAG --triple x86_64-apple-macosx
+swift build --build-system native --configuration $BUILD_FLAG --triple arm64-apple-macosx
 mkdir -p $universal_dir
 lipo \
     .build/arm64-apple-macosx/$BUILD_DIR/$app_name \

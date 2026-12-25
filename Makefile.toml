@@ -156,9 +156,15 @@ watch = { postpone = true, watch = ["./swift/osx", "./swift/shared"] }
 script_runner = "@shell"
 script = '''
 cd swift/osx
-swift build --triple arm64-apple-macosx
+app=~/Library/Input\ Methods/KhiinPJH.app
+# See build.sh for why this uses the native build system
+swift build --build-system native --triple arm64-apple-macosx
+# Swapping the executable breaks the bundle's signature, and macOS then sends
+# the input method no keystrokes. Sign it again, and only restart after that.
+rm -f "$app/Contents/MacOS/KhiinPJH"
+cp .build/arm64-apple-macosx/debug/KhiinPJH "$app/Contents/MacOS/KhiinPJH"
+codesign --force --sign - "$app"
 killall -9 KhiinPJH || true
-cp .build/arm64-apple-macosx/debug/KhiinPJH ~/Library/Input\ Methods/KhiinPJH.app/Contents/MacOS/KhiinPJH
 '''
 
 [tasks.build-swift-bridge]
